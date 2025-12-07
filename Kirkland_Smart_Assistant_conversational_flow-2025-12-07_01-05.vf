@@ -1,0 +1,3169 @@
+{
+  "version": {
+    "_version": 13.05,
+    "autoSaveFromRestore": false,
+    "canvasTemplates": [],
+    "components": [],
+    "creatorID": 1877734,
+    "manualSave": false,
+    "model": {},
+    "name": "Initial Version",
+    "platformData": {
+      "slots": [],
+      "intents": [
+        {
+          "key": "None",
+          "name": "None",
+          "slots": [],
+          "inputs": [],
+          "noteID": null
+        }
+      ],
+      "settings": {
+        "restart": true,
+        "repeat": 100,
+        "locales": [
+          "en-US"
+        ],
+        "globalNoMatch": {
+          "type": "static",
+          "prompt": {
+            "content": [
+              {
+                "children": [
+                  {
+                    "text": "Sorry, I didn’t get that. Please try again."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "messageDelay": {
+          "durationMilliseconds": 500
+        },
+        "defaultVoice": "elevenlabs:eleven_turbo_v2_5:ZF6FPAbjXT4488VcRRnw",
+        "deepgramASR": {
+          "silenceWaitMS": 10,
+          "punctuationWaitMS": 200,
+          "partialWaitMS": 1000,
+          "interruptionWaitWords": 1,
+          "audioCue": null
+        }
+      },
+      "publishing": {
+        "avatar": "https://cdn.voiceflow.com/assets/logo.png",
+        "color": "#397DFF",
+        "description": "Hi, how can I help you today?",
+        "feedback": false,
+        "image": "https://cdn.voiceflow.com/assets/logo.png",
+        "persistence": "localStorage",
+        "position": "right",
+        "spacing": {
+          "side": 24,
+          "bottom": 24
+        },
+        "title": "Your AI agent",
+        "watermark": true,
+        "audioInterface": true
+      },
+      "platform": "webchat"
+    },
+    "programResources": {
+      "agents": {
+        "69324bb3c3b29900079d73f7": {
+          "name": "Greeting and capture name",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d7408",
+              "name": "Name received",
+              "variables": [],
+              "description": "Proceed when the customer's name has been successfully received."
+            },
+            {
+              "id": "69324bb3c3b29900079d7409",
+              "name": "Name unclear or not provided",
+              "variables": [],
+              "description": "If the user does not provide a clear name, or gives an ambiguous response, ask for clarification."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Welcome the customer with a warm but efficient introduction, clearly stating you are the Kirkland Smart Assistant for Kirkland Heating & Cooling and that you assist with quotes and booking visits. Politely ask for their name and store it for later use.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d73f8": {
+          "name": "Clarify name",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d740a",
+              "name": "Name clarified",
+              "variables": [],
+              "description": "Name has now been clarified and can proceed to the next step."
+            },
+            {
+              "id": "69324bb3c3b29900079d740b",
+              "name": "Still no name provided",
+              "variables": [],
+              "description": "User refuses or is unable to provide a name. End the conversation as a non-convertible lead."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Politely clarify or re-ask for the user's name if their initial response was ambiguous or unclear.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d73f9": {
+          "name": "Capture contact information",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d740c",
+              "name": "All contact info captured",
+              "variables": [],
+              "description": "All needed contact details have been received."
+            },
+            {
+              "id": "69324bb3c3b29900079d740d",
+              "name": "Email refused but phone and address captured",
+              "variables": [],
+              "description": "Customer has declined to give email, but phone and address are obtained."
+            },
+            {
+              "id": "69324bb3c3b29900079d740e",
+              "name": "Insufficient contact info",
+              "variables": [],
+              "description": "The customer is either unclear or unwilling to provide phone/address; ask for clarification."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Ask for and record the customer's phone number (mandatory), email (optional but ask once more if skipped), and the full job address. The city and area are the minimum. Always try to collect all three, but if the user refuses to give an email after one try, move on as long as phone and address are captured.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d73fa": {
+          "name": "Clarify contact info",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d740f",
+              "name": "Info clarified",
+              "variables": [],
+              "description": "The missing details have been successfully collected."
+            },
+            {
+              "id": "69324bb3c3b29900079d7410",
+              "name": "Still missing info",
+              "variables": [],
+              "description": "Customer is unwilling to provide phone/address so the conversation ends as unqualified."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Kindly restate the need for a phone number and address for booking and updates. If they still refuse, end the conversation.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d73fb": {
+          "name": "Capture job category and type",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d7411",
+              "name": "Job details captured",
+              "variables": [],
+              "description": "Proceed once job category, type, and short description have been captured."
+            },
+            {
+              "id": "69324bb3c3b29900079d7412",
+              "name": "Unclear or off-topic request",
+              "variables": [],
+              "description": "If the response is ambiguous or unrelated to HVAC, gently clarify your service scope and re-ask."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Ask what the customer needs help with (e.g., heating, furnace, AC, or other), store in job_category. Next, ask for the job type (repair, new installation, replacement, maintenance, emergency), and ask for a brief description. Store details accordingly.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d73fc": {
+          "name": "Clarify job category or type",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d7413",
+              "name": "Clarified - job received",
+              "variables": [],
+              "description": "Customer's request is now clarified and job details have been captured."
+            },
+            {
+              "id": "69324bb3c3b29900079d7414",
+              "name": "Still not relevant",
+              "variables": [],
+              "description": "User remains off-topic or unqualified; end the flow."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "If the customer's request is off-topic, ambiguous, or outside HVAC/booking, gently clarify your scope as Kirkland's Smart Assistant and steer the conversation back to heating/cooling/HVAC services.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d73fd": {
+          "name": "Offer media upload",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d7415",
+              "name": "Media received or skipped",
+              "variables": [],
+              "description": "Proceed whether media was provided or respectfully skipped."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Encourage the customer to upload a photo or short video of the issue or unit if possible, explaining it helps the technician prepare. Store URLs in media_urls, and do not force if the user refuses or is unable.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d73fe": {
+          "name": "Capture urgency and timeline",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d7416",
+              "name": "Emergency confirmed",
+              "variables": [],
+              "description": "The situation is urgent (emergency) and needs to be prioritized."
+            },
+            {
+              "id": "69324bb3c3b29900079d7417",
+              "name": "Not urgent or regular timeline",
+              "variables": [],
+              "description": "The situation is not urgent; continue with normal process."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Ask the customer how urgent the situation is (emergency, soon, not urgent), and for their ideal timing. If they describe an emergency (e.g., no heat, gas smell), set is_emergency=true and acknowledge the urgency. Otherwise, record urgency/timeline and continue.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d73ff": {
+          "name": "Emergency handling",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d7418",
+              "name": "Ready for fast booking",
+              "variables": [],
+              "description": "Emergency details confirmed, proceed immediately to booking logic."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Acknowledge and reassure the customer that their emergency is a priority. Advise on safety if necessary (e.g., gas smell or dangerous conditions), and capture any final info before moving to prioritize booking. Avoid small talk and act efficiently.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d7400": {
+          "name": "Evaluate lead value",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d7419",
+              "name": "High-value lead flagged",
+              "variables": [],
+              "description": "Lead is high-value, transition to booking offer."
+            },
+            {
+              "id": "69324bb3c3b29900079d741a",
+              "name": "Regular lead",
+              "variables": [],
+              "description": "Regular lead, proceed to booking offer."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Check if the job qualifies as high-value (installations, full replacements, multiple units, etc.) and set high_value_lead accordingly. This is internal only; no need to inform the customer.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d7401": {
+          "name": "Booking offer",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d741b",
+              "name": "User wants to book now",
+              "variables": [],
+              "description": "Customer agrees to book a visit; proceed with booking steps."
+            },
+            {
+              "id": "69324bb3c3b29900079d741c",
+              "name": "User doesn’t want to book yet",
+              "variables": [],
+              "description": "Customer hesitates or declines to book; offer to answer questions and note that booking can happen later."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Offer to book a quote or service visit since all major details are captured. Explain you'll use the booking system to find a time. If the user wants to book, proceed to book; if they decline, let them know they can ask questions and return later.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d7402": {
+          "name": "Book via Calendly",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d741d",
+              "name": "Booking successful",
+              "variables": [],
+              "description": "Appointment is set; transition to gentle maintenance plan upsell."
+            },
+            {
+              "id": "69324bb3c3b29900079d741e",
+              "name": "Booking failed or not possible",
+              "variables": [],
+              "description": "Booking cannot be completed; offer to help answer questions or follow up later."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Prompt the customer for their preferred day/time window (mornings, afternoons, specific days), and store preferences. Confirm that a confirmation will be sent. Use Calendly (external trigger) to secure appointment. End on a clear confirmation message.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d7403": {
+          "name": "FAQs or follow-up",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d741f",
+              "name": "User is ready to book after questions",
+              "variables": [],
+              "description": "Customer, after getting answers, is now interested in booking."
+            },
+            {
+              "id": "69324bb3c3b29900079d7420",
+              "name": "User prefers to wait",
+              "variables": [],
+              "description": "Customer declines booking for now; save as lead and conclude with clear summary."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Handle basic FAQ requests, such as service area, approximate scheduling, and next steps—always steering toward a visit or callback. If the user wants to wait, acknowledge and offer to save their info for a future follow-up.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": {
+            "enabled": true,
+            "description": "Searches an external knowledge base to retrieve relevant information, supplementing or replacing the language model's internal context."
+          },
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d7404": {
+          "name": "Maintenance plan offer",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d7421",
+              "name": "Interest in maintenance captured",
+              "variables": [],
+              "description": "Customer's response to maintenance plan upsell has been recorded."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "After booking a visit or capturing a qualified lead, lightly mention that many customers get annual maintenance for peace of mind and efficiency. Ask if they are interested. Do not push; record Yes/No/Maybe in maintenance_interest and thank them regardless.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d7405": {
+          "name": "Wrap-up and summary",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d7422",
+              "name": "Summary delivered",
+              "variables": [],
+              "description": "Summary provided and customer acknowledged it. End the flow."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Present a clear, structured summary of the information given (name, contact, service, description, urgency, timing, media, and maintenance interest), and confirm they can correct anything. Conclude with thanks and explain they’ll get a confirmation soon.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d7406": {
+          "name": "Flow complete",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d7423",
+              "name": "Conversation completed",
+              "variables": [],
+              "description": "The main flow is done and can be closed."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Send a polite closing message. Make sure no further action is pending.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        },
+        "69324bb3c3b29900079d7407": {
+          "name": "Unqualified or off-topic end",
+          "settings": {
+            "model": "claude-4-sonnet",
+            "maxTokens": 5000,
+            "temperature": 0.3,
+            "reasoningEffort": null
+          },
+          "cardTool": null,
+          "apiTools": [],
+          "pathTools": [
+            {
+              "id": "69324bb3c3b29900079d7424",
+              "name": "Lead marked as unqualified",
+              "variables": [],
+              "description": "Customer is unqualified or conversation failed; end the flow."
+            }
+          ],
+          "buttonTool": null,
+          "description": null,
+          "carouselTool": null,
+          "instructions": "Politely close out if the customer does not provide minimum needed info or continues with irrelevant requests. Encourage them to return if they have a HVAC need in the future.",
+          "functionTools": [],
+          "webSearchTool": null,
+          "callForwardTool": null,
+          "integrationTools": [],
+          "knowledgeBaseTool": null,
+          "mcpIntegrationTools": []
+        }
+      },
+      "prompts": {},
+      "apiTools": {},
+      "messages": {},
+      "globalPrompts": null,
+      "integrationTools": {},
+      "mcpIntegrationTools": {}
+    },
+    "prototype": {
+      "type": "chat",
+      "data": {
+        "name": "Kirkland Smart Assistant conversational flow",
+        "locales": [
+          "en-US"
+        ]
+      },
+      "model": {
+        "intents": [],
+        "slots": []
+      },
+      "context": {
+        "stack": [
+          {
+            "diagramID": "69324bb3c3b29900079d7425",
+            "storage": {},
+            "variables": {}
+          }
+        ],
+        "variables": {}
+      },
+      "surveyorContext": {
+        "platform": "webchat",
+        "slotsMap": {},
+        "extraSlots": [],
+        "cmsEntities": {},
+        "extraIntents": [],
+        "cmsVariables": {
+          "sessions": {
+            "isSystem": true,
+            "description": "The number of times a particular user has opened the app.",
+            "defaultValue": null
+          },
+          "user_id": {
+            "isSystem": true,
+            "description": "The user's unique ID.",
+            "defaultValue": null
+          },
+          "timestamp": {
+            "isSystem": true,
+            "description": "UNIX timestamp (number of seconds since January 1st, 1970 at UTC).",
+            "defaultValue": null
+          },
+          "platform": {
+            "isSystem": true,
+            "description": "The platform your agent is running on (e.g. \"voiceflow\").",
+            "defaultValue": null
+          },
+          "locale": {
+            "isSystem": true,
+            "description": "The locale of the user (eg. en-US, en-CA, it-IT, fr-FR, ...).",
+            "defaultValue": null
+          },
+          "intent_confidence": {
+            "isSystem": true,
+            "description": "The confidence interval (measured as a value from 0 to 100) for the most recently matched intent.",
+            "defaultValue": null
+          },
+          "last_response": {
+            "isSystem": true,
+            "description": "The agent's last response (text/speak) in a string.",
+            "defaultValue": null
+          },
+          "last_event": {
+            "isSystem": true,
+            "description": "The object containing the last event that the user client has triggered.",
+            "defaultValue": null
+          },
+          "last_utterance": {
+            "isSystem": true,
+            "description": "The user's last utterance in a text string.",
+            "defaultValue": null
+          },
+          "vf_memory": {
+            "isSystem": true,
+            "description": "Last 10 user inputs and agent responses in a string (e.g. \"agent: How can i help?\"\nuser: What's the weather today?).",
+            "defaultValue": null
+          },
+          "vf_date": {
+            "isSystem": true,
+            "description": "Current date in the format \"Jan 1, 2025\". You can modify the timezone in project settings.",
+            "defaultValue": null
+          },
+          "vf_time": {
+            "isSystem": true,
+            "description": "Current time in the format \"16:37\". You can modify the timezone in project settings.",
+            "defaultValue": null
+          },
+          "vf_day": {
+            "isSystem": true,
+            "description": "Current day of month in the format \"1\". You can modify the timezone in project settings.",
+            "defaultValue": null
+          },
+          "vf_month": {
+            "isSystem": true,
+            "description": "Current month in the format \"January\". You can modify the timezone in project settings.",
+            "defaultValue": null
+          },
+          "vf_year": {
+            "isSystem": true,
+            "description": "Current year in the format \"2025\". You can modify the timezone in project settings.",
+            "defaultValue": null
+          },
+          "vf_now": {
+            "isSystem": true,
+            "description": "Current date and time in the format \"Jan 1, 2025, 16:37\". You can modify the timezone in project settings.",
+            "defaultValue": null
+          },
+          "vf_user_timezone": {
+            "isSystem": true,
+            "description": "The user's timezone in the format \"America/Toronto\", if available. Defaults to the project timezone.",
+            "defaultValue": null
+          }
+        },
+        "usedIntentsSet": [],
+        "functionDefinitions": {},
+        "referencedAgentsIDs": [
+          "69324bb3c3b29900079d73f7",
+          "69324bb3c3b29900079d73f8",
+          "69324bb3c3b29900079d73f9",
+          "69324bb3c3b29900079d73fa",
+          "69324bb3c3b29900079d73fb",
+          "69324bb3c3b29900079d73fc",
+          "69324bb3c3b29900079d73fd",
+          "69324bb3c3b29900079d73fe",
+          "69324bb3c3b29900079d73ff",
+          "69324bb3c3b29900079d7400",
+          "69324bb3c3b29900079d7401",
+          "69324bb3c3b29900079d7402",
+          "69324bb3c3b29900079d7403",
+          "69324bb3c3b29900079d7404",
+          "69324bb3c3b29900079d7405",
+          "69324bb3c3b29900079d7406",
+          "69324bb3c3b29900079d7407"
+        ],
+        "referencedPromptIDs": [],
+        "referencedAPIToolIDs": [],
+        "referencedResponseIDs": [],
+        "referencedIntegrationToolIDs": [],
+        "referencedMCPIntegrationToolIDs": [],
+        "interfaces": [],
+        "permissions": [],
+        "usedEventsSet": [],
+        "goToIntentsSet": []
+      },
+      "settings": {},
+      "platform": "webchat"
+    },
+    "settings": {
+      "voice": {
+        "stt": {
+          "provider": "deepgram",
+          "model": "flux",
+          "locale": "en",
+          "punctuationWaitMS": 200,
+          "partialWaitMS": 1000,
+          "silenceWaitMS": 10,
+          "interruptionWaitWords": 1
+        },
+        "tts": {
+          "provider": "elevenlabs",
+          "model": "eleven_turbo_v2_5",
+          "voice": "ZF6FPAbjXT4488VcRRnw",
+          "settings": {
+            "speed": 1.2
+          }
+        },
+        "failureMessage": "We’re sorry, but the call cannot be completed at this time. Please try again later.",
+        "hasCallRecording": true,
+        "audioSync": false
+      },
+      "widget": {
+        "type": "chat",
+        "chat": {
+          "renderMode": "widget",
+          "headerImage": {
+            "enabled": true
+          },
+          "agentImage": {
+            "enabled": false
+          },
+          "banner": {
+            "title": "Your AI agent",
+            "description": "How can I help you today?",
+            "enabled": true
+          },
+          "placeholderText": "Message...",
+          "disclaimer": {
+            "enabled": false,
+            "title": "Privacy notice",
+            "description": "Before we can proceed with your conversation, we kindly ask you to review and accept our privacy policy, outlining how we handle and protect your personal information throughout our services.",
+            "primaryButtonText": "Submit",
+            "secondaryButtonText": "Privacy policy",
+            "secondaryButtonURL": ""
+          },
+          "aiDisclaimer": {
+            "text": "Generated by AI, double-check for accuracy.",
+            "enabled": false
+          },
+          "handoffToAgentImageURL": "",
+          "voiceInput": true,
+          "voiceOutput": true,
+          "voiceMode": true
+        },
+        "voice": {
+          "renderMode": "full",
+          "content": {
+            "talkingText": "Talk to interrupt",
+            "endButtonText": "End",
+            "listeningText": "Listening...",
+            "startButtonText": "Start a call",
+            "callToActionText": "How can I help you?"
+          }
+        },
+        "common": {
+          "sideSpacing": "20",
+          "bottomSpacing": "20",
+          "position": "right",
+          "fontFamily": "UCity Pro",
+          "primaryColor": {
+            "color": "#397DFF",
+            "palette": {
+              "50": "#E7F5FD",
+              "100": "#C6E4FB",
+              "200": "#A2D2FA",
+              "300": "#87BFFB",
+              "400": "#659FFD",
+              "500": "#397DFF",
+              "600": "#2F68DB",
+              "700": "#264EB4",
+              "800": "#1C368E",
+              "900": "#0F1E61"
+            }
+          },
+          "poweredBy": true,
+          "launcher": {
+            "type": "both",
+            "text": "Test your agent"
+          },
+          "footerLink": {
+            "enabled": false
+          },
+          "persistence": "localStorage"
+        },
+        "security": {
+          "approvedDomains": {
+            "enabled": false,
+            "domains": ""
+          },
+          "disableTranscript": false
+        }
+      },
+      "memory": {
+        "turns": 50
+      },
+      "llmFallback": {
+        "models": {
+          "open-ai": {
+            "*": {
+              "provider": "anthropic",
+              "model": "claude-4-sonnet"
+            }
+          },
+          "anthropic": {
+            "*": {
+              "provider": "open-ai",
+              "model": "gpt-4.1-2025-04-14"
+            }
+          },
+          "groq": {
+            "*": {
+              "provider": "anthropic",
+              "model": "claude-4-sonnet"
+            }
+          },
+          "google": {
+            "*": {
+              "provider": "anthropic",
+              "model": "claude-4-sonnet"
+            }
+          }
+        }
+      },
+      "globalNoMatch": {
+        "type": "static",
+        "prompt": [
+          {
+            "text": [
+              "Sorry, I didn’t get that. Please try again."
+            ]
+          }
+        ]
+      },
+      "intentClassification": {
+        "type": "rag",
+        "params": {
+          "model": "claude-3.5-haiku",
+          "temperature": 0.1
+        },
+        "promptWrapper": null
+      }
+    },
+    "topics": [
+      {
+        "type": "DIAGRAM",
+        "sourceID": "64dbb6696a8fab0013dba194"
+      }
+    ],
+    "variables": [
+      "sessions",
+      "user_id",
+      "timestamp",
+      "platform",
+      "locale",
+      "intent_confidence",
+      "last_response",
+      "last_event",
+      "last_utterance",
+      "vf_memory",
+      "vf_date",
+      "vf_time",
+      "vf_day",
+      "vf_month",
+      "vf_year",
+      "vf_now",
+      "vf_user_timezone"
+    ],
+    "_id": "69324bb3f4f3f8cfea1a4c65",
+    "updatedAt": "2025-12-07T06:04:41.069Z",
+    "publishedAt": "2024-09-27T16:54:27.996Z",
+    "domains": [
+      {
+        "id": "cla06iyr900b206pkh8d4ap8n",
+        "name": "Home",
+        "live": true,
+        "topicIDs": [
+          "64dbb6696a8fab0013dba194"
+        ],
+        "rootDiagramID": "64dbb6696a8fab0013dba194",
+        "updatedBy": 1877734,
+        "updatedAt": "2025-12-05T03:04:19.768Z"
+      }
+    ],
+    "projectID": "69324bb3f4f3f8cfea1a4c64",
+    "rootDiagramID": "69324bb3c3b29900079d7425",
+    "templateDiagramID": "64dbb6696a8fab0013dba195"
+  },
+  "diagrams": {
+    "69324bb3c3b29900079d7425": {
+      "name": "Kirkland Smart Assistant conversational flow",
+      "type": "TOPIC",
+      "zoom": 100,
+      "nodes": {
+        "69324b8dc3b29900079d73d6": {
+          "nodeID": "69324b8dc3b29900079d73d6",
+          "type": "start",
+          "data": {
+            "name": "Start",
+            "color": "#56b365",
+            "triggers": [],
+            "description": null,
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {
+                "next": {
+                  "id": "69324b8dc3b29900079d73d7",
+                  "type": "next",
+                  "data": {},
+                  "target": "cmisa6tm40a8n0741ekyf9kou"
+                }
+              },
+              "dynamic": []
+            },
+            "steps": []
+          },
+          "coords": [
+            0,
+            0
+          ]
+        },
+        "cmisa6tm40a9407415rkpc7vl": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9407415rkpc7vl",
+          "data": {
+            "agentID": "69324bb3c3b29900079d73f7",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d7408": {
+                  "id": "69324bb3c3b29900079d7408",
+                  "type": "",
+                  "data": {
+                    "points": [
+                      {
+                        "point": [
+                          596,
+                          198
+                        ]
+                      },
+                      {
+                        "point": [
+                          645.5,
+                          198
+                        ]
+                      },
+                      {
+                        "point": [
+                          645.5,
+                          357
+                        ]
+                      },
+                      {
+                        "point": [
+                          695,
+                          357
+                        ],
+                        "allowedToTop": true
+                      }
+                    ]
+                  },
+                  "target": "cmisa6tm40a8p0741forbcpr7"
+                },
+                "69324bb3c3b29900079d7409": {
+                  "id": "69324bb3c3b29900079d7409",
+                  "type": "",
+                  "data": {
+                    "points": [
+                      {
+                        "point": [
+                          596,
+                          260
+                        ]
+                      },
+                      {
+                        "point": [
+                          645.5,
+                          260
+                        ]
+                      },
+                      {
+                        "point": [
+                          645.5,
+                          27
+                        ]
+                      },
+                      {
+                        "point": [
+                          695,
+                          27
+                        ],
+                        "allowedToTop": true
+                      }
+                    ]
+                  },
+                  "target": "cmisa6tm40a8o07416xia16er"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          },
+          "coords": [
+            0,
+            0
+          ]
+        },
+        "cmisa6tm40a9507419s358tax": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9507419s358tax",
+          "data": {
+            "agentID": "69324bb3c3b29900079d73f8",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d740a": {
+                  "id": "69324bb3c3b29900079d740a",
+                  "type": "",
+                  "data": {},
+                  "target": null
+                },
+                "69324bb3c3b29900079d740b": {
+                  "id": "69324bb3c3b29900079d740b",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a9307413kwv5ll9"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a960741gnpgg55j": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a960741gnpgg55j",
+          "data": {
+            "agentID": "69324bb3c3b29900079d73f9",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d740c": {
+                  "id": "69324bb3c3b29900079d740c",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a8r07418ovk660y"
+                },
+                "69324bb3c3b29900079d740d": {
+                  "id": "69324bb3c3b29900079d740d",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a8r07418ovk660y"
+                },
+                "69324bb3c3b29900079d740e": {
+                  "id": "69324bb3c3b29900079d740e",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a8q0741442o35lj"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9707415z8v3meh": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9707415z8v3meh",
+          "data": {
+            "agentID": "69324bb3c3b29900079d73fa",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d740f": {
+                  "id": "69324bb3c3b29900079d740f",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a8r07418ovk660y"
+                },
+                "69324bb3c3b29900079d7410": {
+                  "id": "69324bb3c3b29900079d7410",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a9307413kwv5ll9"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9807416jfhfvc0": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9807416jfhfvc0",
+          "data": {
+            "agentID": "69324bb3c3b29900079d73fb",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d7411": {
+                  "id": "69324bb3c3b29900079d7411",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a8t07415oc87tgk"
+                },
+                "69324bb3c3b29900079d7412": {
+                  "id": "69324bb3c3b29900079d7412",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a8s074197132wyu"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9907419yci0p0i": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9907419yci0p0i",
+          "data": {
+            "agentID": "69324bb3c3b29900079d73fc",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d7413": {
+                  "id": "69324bb3c3b29900079d7413",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a8t07415oc87tgk"
+                },
+                "69324bb3c3b29900079d7414": {
+                  "id": "69324bb3c3b29900079d7414",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a9307413kwv5ll9"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9a0741ayay8vip": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9a0741ayay8vip",
+          "data": {
+            "agentID": "69324bb3c3b29900079d73fd",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d7415": {
+                  "id": "69324bb3c3b29900079d7415",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a8u0741cttfbxki"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9b07411z4b3s0c": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9b07411z4b3s0c",
+          "data": {
+            "agentID": "69324bb3c3b29900079d73fe",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d7416": {
+                  "id": "69324bb3c3b29900079d7416",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a8v07414zuydgvo"
+                },
+                "69324bb3c3b29900079d7417": {
+                  "id": "69324bb3c3b29900079d7417",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a8w0741bqnbgn2o"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9c074187rt9mu5": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9c074187rt9mu5",
+          "data": {
+            "agentID": "69324bb3c3b29900079d73ff",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d7418": {
+                  "id": "69324bb3c3b29900079d7418",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a8w0741bqnbgn2o"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9d07414tgmc5dg": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9d07414tgmc5dg",
+          "data": {
+            "agentID": "69324bb3c3b29900079d7400",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d7419": {
+                  "id": "69324bb3c3b29900079d7419",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a8x07417j705cnf"
+                },
+                "69324bb3c3b29900079d741a": {
+                  "id": "69324bb3c3b29900079d741a",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a8x07417j705cnf"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9e0741beev0qwz": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9e0741beev0qwz",
+          "data": {
+            "agentID": "69324bb3c3b29900079d7401",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d741b": {
+                  "id": "69324bb3c3b29900079d741b",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a8y0741cbol6ag9"
+                },
+                "69324bb3c3b29900079d741c": {
+                  "id": "69324bb3c3b29900079d741c",
+                  "type": "",
+                  "data": {
+                    "points": [
+                      {
+                        "point": [
+                          3176,
+                          260
+                        ]
+                      },
+                      {
+                        "point": [
+                          3225.5,
+                          260
+                        ]
+                      },
+                      {
+                        "point": [
+                          3225.5,
+                          357
+                        ]
+                      },
+                      {
+                        "point": [
+                          3275,
+                          357
+                        ],
+                        "allowedToTop": true
+                      }
+                    ]
+                  },
+                  "target": "cmisa6tm40a8z07416ldl1jmz"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9f0741dhhtf1qj": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9f0741dhhtf1qj",
+          "data": {
+            "agentID": "69324bb3c3b29900079d7402",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d741d": {
+                  "id": "69324bb3c3b29900079d741d",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a90074123qd3970"
+                },
+                "69324bb3c3b29900079d741e": {
+                  "id": "69324bb3c3b29900079d741e",
+                  "type": "",
+                  "data": {
+                    "points": [
+                      {
+                        "point": [
+                          3274,
+                          260
+                        ],
+                        "reversed": true
+                      },
+                      {
+                        "point": [
+                          3250,
+                          260
+                        ]
+                      },
+                      {
+                        "point": [
+                          3250,
+                          306
+                        ]
+                      },
+                      {
+                        "point": [
+                          3440,
+                          306
+                        ]
+                      },
+                      {
+                        "point": [
+                          3440,
+                          330
+                        ],
+                        "toTop": true,
+                        "allowedToTop": true
+                      }
+                    ]
+                  },
+                  "target": "cmisa6tm40a8z07416ldl1jmz"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9g074118difs4t": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9g074118difs4t",
+          "data": {
+            "agentID": "69324bb3c3b29900079d7403",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d741f": {
+                  "id": "69324bb3c3b29900079d741f",
+                  "type": "",
+                  "data": {
+                    "points": [
+                      {
+                        "point": [
+                          3274,
+                          536
+                        ],
+                        "reversed": true
+                      },
+                      {
+                        "point": [
+                          3250,
+                          536
+                        ]
+                      },
+                      {
+                        "point": [
+                          3250,
+                          27
+                        ]
+                      },
+                      {
+                        "point": [
+                          3275,
+                          27
+                        ],
+                        "allowedToTop": true
+                      }
+                    ]
+                  },
+                  "target": "cmisa6tm40a8y0741cbol6ag9"
+                },
+                "69324bb3c3b29900079d7420": {
+                  "id": "69324bb3c3b29900079d7420",
+                  "type": "",
+                  "data": {
+                    "points": [
+                      {
+                        "point": [
+                          3606,
+                          598
+                        ]
+                      },
+                      {
+                        "point": [
+                          3655.5,
+                          598
+                        ]
+                      },
+                      {
+                        "point": [
+                          3655.5,
+                          357
+                        ]
+                      },
+                      {
+                        "point": [
+                          3705,
+                          357
+                        ],
+                        "allowedToTop": true
+                      }
+                    ]
+                  },
+                  "target": "cmisa6tm40a910741ghe41cyh"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9h0741gomnhacd": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9h0741gomnhacd",
+          "data": {
+            "agentID": "69324bb3c3b29900079d7404",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d7421": {
+                  "id": "69324bb3c3b29900079d7421",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a910741ghe41cyh"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9i0741flup1zfg": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9i0741flup1zfg",
+          "data": {
+            "agentID": "69324bb3c3b29900079d7405",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d7422": {
+                  "id": "69324bb3c3b29900079d7422",
+                  "type": "",
+                  "data": {},
+                  "target": "cmisa6tm40a9207419lj74ftb"
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9j0741ah446kkf": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9j0741ah446kkf",
+          "data": {
+            "agentID": "69324bb3c3b29900079d7406",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d7423": {
+                  "id": "69324bb3c3b29900079d7423",
+                  "type": "",
+                  "data": {},
+                  "target": null
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9k0741ccqucr2j": {
+          "type": "agent",
+          "nodeID": "cmisa6tm40a9k0741ccqucr2j",
+          "data": {
+            "agentID": "69324bb3c3b29900079d7407",
+            "listenForOtherTriggers": false,
+            "exitEveryConversationalTurn": false,
+            "portsV2": {
+              "byKey": {
+                "69324bb3c3b29900079d7424": {
+                  "id": "69324bb3c3b29900079d7424",
+                  "type": "",
+                  "data": {},
+                  "target": null
+                }
+              },
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a8n0741ekyf9kou": {
+          "type": "block",
+          "coords": [
+            430,
+            0
+          ],
+          "nodeID": "cmisa6tm40a8n0741ekyf9kou",
+          "data": {
+            "name": "Greeting and capture name",
+            "color": "#5b9fd7",
+            "steps": [
+              "cmisa6tm40a9407415rkpc7vl"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a8o07416xia16er": {
+          "type": "block",
+          "coords": [
+            860,
+            0
+          ],
+          "nodeID": "cmisa6tm40a8o07416xia16er",
+          "data": {
+            "name": "Clarify name",
+            "color": "#A1ADBA",
+            "steps": [
+              "cmisa6tm40a9507419s358tax"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a8p0741forbcpr7": {
+          "type": "block",
+          "coords": [
+            860,
+            330
+          ],
+          "nodeID": "cmisa6tm40a8p0741forbcpr7",
+          "data": {
+            "name": "Capture contact information",
+            "color": "#5b9fd7",
+            "steps": [
+              "cmisa6tm40a960741gnpgg55j"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a8q0741442o35lj": {
+          "type": "block",
+          "coords": [
+            1290,
+            0
+          ],
+          "nodeID": "cmisa6tm40a8q0741442o35lj",
+          "data": {
+            "name": "Clarify contact info",
+            "color": "#A1ADBA",
+            "steps": [
+              "cmisa6tm40a9707415z8v3meh"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a8r07418ovk660y": {
+          "type": "block",
+          "coords": [
+            1290,
+            330
+          ],
+          "nodeID": "cmisa6tm40a8r07418ovk660y",
+          "data": {
+            "name": "Capture job category and type",
+            "color": "#5b9fd7",
+            "steps": [
+              "cmisa6tm40a9807416jfhfvc0"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a8s074197132wyu": {
+          "type": "block",
+          "coords": [
+            1720,
+            0
+          ],
+          "nodeID": "cmisa6tm40a8s074197132wyu",
+          "data": {
+            "name": "Clarify job category or type",
+            "color": "#A1ADBA",
+            "steps": [
+              "cmisa6tm40a9907419yci0p0i"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a8t07415oc87tgk": {
+          "type": "block",
+          "coords": [
+            1720,
+            330
+          ],
+          "nodeID": "cmisa6tm40a8t07415oc87tgk",
+          "data": {
+            "name": "Offer media upload",
+            "color": "#5b9fd7",
+            "steps": [
+              "cmisa6tm40a9a0741ayay8vip"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a8u0741cttfbxki": {
+          "type": "block",
+          "coords": [
+            2150,
+            0
+          ],
+          "nodeID": "cmisa6tm40a8u0741cttfbxki",
+          "data": {
+            "name": "Capture urgency and timeline",
+            "color": "#5b9fd7",
+            "steps": [
+              "cmisa6tm40a9b07411z4b3s0c"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a8v07414zuydgvo": {
+          "type": "block",
+          "coords": [
+            2580,
+            0
+          ],
+          "nodeID": "cmisa6tm40a8v07414zuydgvo",
+          "data": {
+            "name": "Emergency handling",
+            "color": "#5b9fd7",
+            "steps": [
+              "cmisa6tm40a9c074187rt9mu5"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a8w0741bqnbgn2o": {
+          "type": "block",
+          "coords": [
+            2580,
+            330
+          ],
+          "nodeID": "cmisa6tm40a8w0741bqnbgn2o",
+          "data": {
+            "name": "Evaluate lead value",
+            "color": "#A1ADBA",
+            "steps": [
+              "cmisa6tm40a9d07414tgmc5dg"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a8x07417j705cnf": {
+          "type": "block",
+          "coords": [
+            3010,
+            0
+          ],
+          "nodeID": "cmisa6tm40a8x07417j705cnf",
+          "data": {
+            "name": "Booking offer",
+            "color": "#5b9fd7",
+            "steps": [
+              "cmisa6tm40a9e0741beev0qwz"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a8y0741cbol6ag9": {
+          "type": "block",
+          "coords": [
+            3440,
+            0
+          ],
+          "nodeID": "cmisa6tm40a8y0741cbol6ag9",
+          "data": {
+            "name": "Book via Calendly",
+            "color": "#5b9fd7",
+            "steps": [
+              "cmisa6tm40a9f0741dhhtf1qj"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a8z07416ldl1jmz": {
+          "type": "block",
+          "coords": [
+            3440,
+            330
+          ],
+          "nodeID": "cmisa6tm40a8z07416ldl1jmz",
+          "data": {
+            "name": "FAQs or follow-up",
+            "color": "#5b9fd7",
+            "steps": [
+              "cmisa6tm40a9g074118difs4t"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a90074123qd3970": {
+          "type": "block",
+          "coords": [
+            3870,
+            0
+          ],
+          "nodeID": "cmisa6tm40a90074123qd3970",
+          "data": {
+            "name": "Maintenance plan offer",
+            "color": "#5b9fd7",
+            "steps": [
+              "cmisa6tm40a9h0741gomnhacd"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a910741ghe41cyh": {
+          "type": "block",
+          "coords": [
+            3870,
+            330
+          ],
+          "nodeID": "cmisa6tm40a910741ghe41cyh",
+          "data": {
+            "name": "Wrap-up and summary",
+            "color": "#56b365",
+            "steps": [
+              "cmisa6tm40a9i0741flup1zfg"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9207419lj74ftb": {
+          "type": "block",
+          "coords": [
+            4300,
+            0
+          ],
+          "nodeID": "cmisa6tm40a9207419lj74ftb",
+          "data": {
+            "name": "Flow complete",
+            "color": "#56b365",
+            "steps": [
+              "cmisa6tm40a9j0741ah446kkf"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        },
+        "cmisa6tm40a9307413kwv5ll9": {
+          "type": "block",
+          "coords": [
+            1290,
+            660
+          ],
+          "nodeID": "cmisa6tm40a9307413kwv5ll9",
+          "data": {
+            "name": "Unqualified or off-topic end",
+            "color": "#CB627B",
+            "steps": [
+              "cmisa6tm40a9k0741ccqucr2j"
+            ],
+            "portsV2": {
+              "byKey": {},
+              "builtIn": {},
+              "dynamic": []
+            }
+          }
+        }
+      },
+      "offsetX": 560,
+      "offsetY": 300,
+      "modified": 1764903821,
+      "variables": [],
+      "creatorID": 1877734,
+      "_id": "69324bb3f4f3f8cfea1a4c67",
+      "diagramID": "69324bb3c3b29900079d7425",
+      "versionID": "69324bb3f4f3f8cfea1a4c65"
+    }
+  },
+  "flows": [],
+  "entities": [],
+  "entityVariants": [],
+  "intents": [
+    {
+      "id": "None",
+      "name": "None",
+      "createdByID": 1877734,
+      "folderID": null,
+      "description": null,
+      "automaticReprompt": false,
+      "entityOrder": [],
+      "automaticRepromptSettings": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    }
+  ],
+  "utterances": [],
+  "requiredEntities": [],
+  "folders": [],
+  "responses": [],
+  "responseMessages": [],
+  "responseDiscriminators": [],
+  "variables": [
+    {
+      "id": "sessions",
+      "name": "sessions",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "number",
+      "description": "The number of times a particular user has opened the app.",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "user_id",
+      "name": "user_id",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "text",
+      "description": "The user's unique ID.",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "timestamp",
+      "name": "timestamp",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "text",
+      "description": "UNIX timestamp (number of seconds since January 1st, 1970 at UTC).",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "platform",
+      "name": "platform",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "text",
+      "description": "The platform your agent is running on (e.g. \"voiceflow\").",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "locale",
+      "name": "locale",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "text",
+      "description": "The locale of the user (eg. en-US, en-CA, it-IT, fr-FR, ...).",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "intent_confidence",
+      "name": "intent_confidence",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "number",
+      "description": "The confidence interval (measured as a value from 0 to 100) for the most recently matched intent.",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "last_response",
+      "name": "last_response",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "text",
+      "description": "The agent's last response (text/speak) in a string.",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "last_event",
+      "name": "last_event",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "any",
+      "description": "The object containing the last event that the user client has triggered.",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "last_utterance",
+      "name": "last_utterance",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "text",
+      "description": "The user's last utterance in a text string.",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "vf_memory",
+      "name": "vf_memory",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "text",
+      "description": "Last 10 user inputs and agent responses in a string (e.g. \"agent: How can i help?\"\nuser: What's the weather today?).",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "vf_date",
+      "name": "vf_date",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "date",
+      "description": "Current date in the format \"Jan 1, 2025\". You can modify the timezone in project settings.",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "vf_time",
+      "name": "vf_time",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "text",
+      "description": "Current time in the format \"16:37\". You can modify the timezone in project settings.",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "vf_day",
+      "name": "vf_day",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "number",
+      "description": "Current day of month in the format \"1\". You can modify the timezone in project settings.",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "vf_month",
+      "name": "vf_month",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "text",
+      "description": "Current month in the format \"January\". You can modify the timezone in project settings.",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "vf_year",
+      "name": "vf_year",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "number",
+      "description": "Current year in the format \"2025\". You can modify the timezone in project settings.",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "vf_now",
+      "name": "vf_now",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "date",
+      "description": "Current date and time in the format \"Jan 1, 2025, 16:37\". You can modify the timezone in project settings.",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "vf_user_timezone",
+      "name": "vf_user_timezone",
+      "createdByID": 1877734,
+      "folderID": null,
+      "color": "#515A63",
+      "isArray": false,
+      "isSystem": true,
+      "datatype": "text",
+      "description": "The user's timezone in the format \"America/Toronto\", if available. Defaults to the project timezone.",
+      "defaultValue": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    }
+  ],
+  "workflows": [
+    {
+      "id": "66df755be937eb000784abb2",
+      "name": "Start workflow",
+      "createdByID": 1877734,
+      "folderID": null,
+      "status": null,
+      "isStart": true,
+      "diagramID": "69324bb3c3b29900079d7425",
+      "assigneeID": null,
+      "description": "",
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-06T02:50:41.000Z",
+      "updatedByID": 1877734
+    }
+  ],
+  "attachments": [],
+  "cardButtons": [],
+  "prompts": [],
+  "promptMessages": [],
+  "events": [],
+  "agents": [
+    {
+      "id": "69324bb3c3b29900079d73f7",
+      "name": "Greeting and capture name",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Welcome the customer with a warm but efficient introduction, clearly stating you are the Kirkland Smart Assistant for Kirkland Heating & Cooling and that you assist with quotes and booking visits. Politely ask for their name and store it for later use."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d7408",
+        "69324bb3c3b29900079d7409"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d73f8",
+      "name": "Clarify name",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Politely clarify or re-ask for the user's name if their initial response was ambiguous or unclear."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d740a",
+        "69324bb3c3b29900079d740b"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d73f9",
+      "name": "Capture contact information",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Ask for and record the customer's phone number (mandatory), email (optional but ask once more if skipped), and the full job address. The city and area are the minimum. Always try to collect all three, but if the user refuses to give an email after one try, move on as long as phone and address are captured."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d740c",
+        "69324bb3c3b29900079d740d",
+        "69324bb3c3b29900079d740e"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d73fa",
+      "name": "Clarify contact info",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Kindly restate the need for a phone number and address for booking and updates. If they still refuse, end the conversation."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d740f",
+        "69324bb3c3b29900079d7410"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d73fb",
+      "name": "Capture job category and type",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Ask what the customer needs help with (e.g., heating, furnace, AC, or other), store in job_category. Next, ask for the job type (repair, new installation, replacement, maintenance, emergency), and ask for a brief description. Store details accordingly."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d7411",
+        "69324bb3c3b29900079d7412"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d73fc",
+      "name": "Clarify job category or type",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "If the customer's request is off-topic, ambiguous, or outside HVAC/booking, gently clarify your scope as Kirkland's Smart Assistant and steer the conversation back to heating/cooling/HVAC services."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d7413",
+        "69324bb3c3b29900079d7414"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d73fd",
+      "name": "Offer media upload",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Encourage the customer to upload a photo or short video of the issue or unit if possible, explaining it helps the technician prepare. Store URLs in media_urls, and do not force if the user refuses or is unable."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d7415"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d73fe",
+      "name": "Capture urgency and timeline",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Ask the customer how urgent the situation is (emergency, soon, not urgent), and for their ideal timing. If they describe an emergency (e.g., no heat, gas smell), set is_emergency=true and acknowledge the urgency. Otherwise, record urgency/timeline and continue."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d7416",
+        "69324bb3c3b29900079d7417"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d73ff",
+      "name": "Emergency handling",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Acknowledge and reassure the customer that their emergency is a priority. Advise on safety if necessary (e.g., gas smell or dangerous conditions), and capture any final info before moving to prioritize booking. Avoid small talk and act efficiently."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d7418"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d7400",
+      "name": "Evaluate lead value",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Check if the job qualifies as high-value (installations, full replacements, multiple units, etc.) and set high_value_lead accordingly. This is internal only; no need to inform the customer."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d7419",
+        "69324bb3c3b29900079d741a"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d7401",
+      "name": "Booking offer",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Offer to book a quote or service visit since all major details are captured. Explain you'll use the booking system to find a time. If the user wants to book, proceed to book; if they decline, let them know they can ask questions and return later."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d741b",
+        "69324bb3c3b29900079d741c"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d7402",
+      "name": "Book via Calendly",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Prompt the customer for their preferred day/time window (mornings, afternoons, specific days), and store preferences. Confirm that a confirmation will be sent. Use Calendly (external trigger) to secure appointment. End on a clear confirmation message."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d741d",
+        "69324bb3c3b29900079d741e"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d7403",
+      "name": "FAQs or follow-up",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Handle basic FAQ requests, such as service area, approximate scheduling, and next steps—always steering toward a visit or callback. If the user wants to wait, acknowledge and offer to save their info for a future follow-up."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d741f",
+        "69324bb3c3b29900079d7420"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": {
+        "enabled": true,
+        "description": "Searches an external knowledge base to retrieve relevant information, supplementing or replacing the language model's internal context."
+      },
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d7404",
+      "name": "Maintenance plan offer",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "After booking a visit or capturing a qualified lead, lightly mention that many customers get annual maintenance for peace of mind and efficiency. Ask if they are interested. Do not push; record Yes/No/Maybe in maintenance_interest and thank them regardless."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d7421"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d7405",
+      "name": "Wrap-up and summary",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Present a clear, structured summary of the information given (name, contact, service, description, urgency, timing, media, and maintenance interest), and confirm they can correct anything. Conclude with thanks and explain they’ll get a confirmation soon."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d7422"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d7406",
+      "name": "Flow complete",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Send a polite closing message. Make sure no further action is pending."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d7423"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    },
+    {
+      "id": "69324bb3c3b29900079d7407",
+      "name": "Unqualified or off-topic end",
+      "createdByID": 1877734,
+      "folderID": null,
+      "settings": {
+        "model": "claude-4-sonnet",
+        "maxTokens": 5000,
+        "temperature": 0.3,
+        "reasoningEffort": null
+      },
+      "description": null,
+      "instructions": [
+        {
+          "text": [
+            "Politely close out if the customer does not provide minimum needed info or continues with irrelevant requests. Encourage them to return if they have a HVAC need in the future."
+          ]
+        }
+      ],
+      "pathToolOrder": [
+        "69324bb3c3b29900079d7424"
+      ],
+      "webSearchTool": null,
+      "knowledgeBaseTool": null,
+      "buttonTool": null,
+      "cardTool": null,
+      "carouselTool": null,
+      "callForwardTool": null,
+      "createdAt": "2025-12-05T03:04:20.000Z",
+      "updatedAt": "2025-12-05T03:04:20.000Z",
+      "updatedByID": 1877734
+    }
+  ],
+  "agentAPITools": [],
+  "agentPathTools": [
+    {
+      "id": "69324bb3c3b29900079d7408",
+      "name": "Name received",
+      "agentID": "69324bb3c3b29900079d73f7",
+      "description": "Proceed when the customer's name has been successfully received.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7409",
+      "name": "Name unclear or not provided",
+      "agentID": "69324bb3c3b29900079d73f7",
+      "description": "If the user does not provide a clear name, or gives an ambiguous response, ask for clarification.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d740a",
+      "name": "Name clarified",
+      "agentID": "69324bb3c3b29900079d73f8",
+      "description": "Name has now been clarified and can proceed to the next step.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d740b",
+      "name": "Still no name provided",
+      "agentID": "69324bb3c3b29900079d73f8",
+      "description": "User refuses or is unable to provide a name. End the conversation as a non-convertible lead.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d740c",
+      "name": "All contact info captured",
+      "agentID": "69324bb3c3b29900079d73f9",
+      "description": "All needed contact details have been received.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d740d",
+      "name": "Email refused but phone and address captured",
+      "agentID": "69324bb3c3b29900079d73f9",
+      "description": "Customer has declined to give email, but phone and address are obtained.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d740e",
+      "name": "Insufficient contact info",
+      "agentID": "69324bb3c3b29900079d73f9",
+      "description": "The customer is either unclear or unwilling to provide phone/address; ask for clarification.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d740f",
+      "name": "Info clarified",
+      "agentID": "69324bb3c3b29900079d73fa",
+      "description": "The missing details have been successfully collected.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7410",
+      "name": "Still missing info",
+      "agentID": "69324bb3c3b29900079d73fa",
+      "description": "Customer is unwilling to provide phone/address so the conversation ends as unqualified.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7411",
+      "name": "Job details captured",
+      "agentID": "69324bb3c3b29900079d73fb",
+      "description": "Proceed once job category, type, and short description have been captured.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7412",
+      "name": "Unclear or off-topic request",
+      "agentID": "69324bb3c3b29900079d73fb",
+      "description": "If the response is ambiguous or unrelated to HVAC, gently clarify your service scope and re-ask.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7413",
+      "name": "Clarified - job received",
+      "agentID": "69324bb3c3b29900079d73fc",
+      "description": "Customer's request is now clarified and job details have been captured.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7414",
+      "name": "Still not relevant",
+      "agentID": "69324bb3c3b29900079d73fc",
+      "description": "User remains off-topic or unqualified; end the flow.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7415",
+      "name": "Media received or skipped",
+      "agentID": "69324bb3c3b29900079d73fd",
+      "description": "Proceed whether media was provided or respectfully skipped.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7416",
+      "name": "Emergency confirmed",
+      "agentID": "69324bb3c3b29900079d73fe",
+      "description": "The situation is urgent (emergency) and needs to be prioritized.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7417",
+      "name": "Not urgent or regular timeline",
+      "agentID": "69324bb3c3b29900079d73fe",
+      "description": "The situation is not urgent; continue with normal process.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7418",
+      "name": "Ready for fast booking",
+      "agentID": "69324bb3c3b29900079d73ff",
+      "description": "Emergency details confirmed, proceed immediately to booking logic.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7419",
+      "name": "High-value lead flagged",
+      "agentID": "69324bb3c3b29900079d7400",
+      "description": "Lead is high-value, transition to booking offer.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d741a",
+      "name": "Regular lead",
+      "agentID": "69324bb3c3b29900079d7400",
+      "description": "Regular lead, proceed to booking offer.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d741b",
+      "name": "User wants to book now",
+      "agentID": "69324bb3c3b29900079d7401",
+      "description": "Customer agrees to book a visit; proceed with booking steps.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d741c",
+      "name": "User doesn’t want to book yet",
+      "agentID": "69324bb3c3b29900079d7401",
+      "description": "Customer hesitates or declines to book; offer to answer questions and note that booking can happen later.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d741d",
+      "name": "Booking successful",
+      "agentID": "69324bb3c3b29900079d7402",
+      "description": "Appointment is set; transition to gentle maintenance plan upsell.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d741e",
+      "name": "Booking failed or not possible",
+      "agentID": "69324bb3c3b29900079d7402",
+      "description": "Booking cannot be completed; offer to help answer questions or follow up later.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d741f",
+      "name": "User is ready to book after questions",
+      "agentID": "69324bb3c3b29900079d7403",
+      "description": "Customer, after getting answers, is now interested in booking.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7420",
+      "name": "User prefers to wait",
+      "agentID": "69324bb3c3b29900079d7403",
+      "description": "Customer declines booking for now; save as lead and conclude with clear summary.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7421",
+      "name": "Interest in maintenance captured",
+      "agentID": "69324bb3c3b29900079d7404",
+      "description": "Customer's response to maintenance plan upsell has been recorded.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7422",
+      "name": "Summary delivered",
+      "agentID": "69324bb3c3b29900079d7405",
+      "description": "Summary provided and customer acknowledged it. End the flow.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7423",
+      "name": "Conversation completed",
+      "agentID": "69324bb3c3b29900079d7406",
+      "description": "The main flow is done and can be closed.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    },
+    {
+      "id": "69324bb3c3b29900079d7424",
+      "name": "Lead marked as unqualified",
+      "agentID": "69324bb3c3b29900079d7407",
+      "description": "Customer is unqualified or conversation failed; end the flow.",
+      "variableOrder": [],
+      "createdAt": "2025-12-05T03:04:20.000Z"
+    }
+  ],
+  "agentFunctionTools": [],
+  "agentIntegrationTools": [],
+  "agentPathToolVariables": [],
+  "agentMcpIntegrationTools": [],
+  "apiTools": [],
+  "apiToolInputVariables": [],
+  "integrationTools": [],
+  "functions": [],
+  "functionPaths": [],
+  "functionVariables": [],
+  "mcpServers": [],
+  "mcpServerTools": [],
+  "mcpIntegrationTools": [],
+  "project": {
+    "type": "chat",
+    "name": "Kirkland Smart Assistant conversational flow",
+    "image": "",
+    "teamID": "dGj3pDKpne",
+    "members": [],
+    "privacy": "public",
+    "platform": "webchat",
+    "_version": 1.2,
+    "linkType": "STRAIGHT",
+    "creatorID": 1877734,
+    "updatedBy": 1877734,
+    "apiPrivacy": "public",
+    "platformData": {
+      "invocationName": "template project general"
+    },
+    "customThemes": [],
+    "aiAssistSettings": {
+      "aiPlayground": true
+    },
+    "_id": "69324bb3f4f3f8cfea1a4c64",
+    "updatedAt": "2025-12-07T05:57:57.152Z",
+    "devVersion": "69324bb3f4f3f8cfea1a4c65",
+    "liveVersion": "69324bb3f4f3f8cfea1a4c66"
+  },
+  "_version": "1.2",
+  "secrets": [],
+  "variableStates": [],
+  "transcriptEvaluations": [
+    {
+      "name": "Deflection rate",
+      "default": true,
+      "description": null,
+      "type": "boolean",
+      "enabled": false,
+      "prompt": "Determine if the user requested to talk to a human in order to achieve their desired outcome.",
+      "settings": null,
+      "systemTag": null,
+      "truePrompt": "The user did not require the need to talk to a human.",
+      "falsePrompt": "The user required the need to talk to a human agent."
+    },
+    {
+      "name": "Satisfaction score",
+      "default": true,
+      "description": null,
+      "type": "number",
+      "enabled": false,
+      "prompt": "Rate the user's overall satisfaction based on the conversation, using a scale from 1 to 5.",
+      "settings": null,
+      "systemTag": null,
+      "minimumValue": 1,
+      "minimumPrompt": "Look for negative comments or expressions of dissatisfaction to rate the minimum satisfaction.",
+      "maximumValue": 5,
+      "maximumPrompt": "Identify any comments or phrases in the transcript that express the highest level of satisfaction."
+    },
+    {
+      "name": "AI summary",
+      "default": true,
+      "description": null,
+      "type": "string",
+      "enabled": false,
+      "prompt": "Look at the transcript and provide a brief summary of the conversation. Make sure to highlight the outcome of the conversation, and key moments or topics, and the overall tone of the customer.",
+      "settings": null,
+      "systemTag": null
+    }
+  ]
+}
